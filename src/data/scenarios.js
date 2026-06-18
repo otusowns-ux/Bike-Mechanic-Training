@@ -17,7 +17,7 @@ export const scenarios = [
       "Adjust barrel adjuster in 1/4-turn increments (CCW = add tension); confirm crisp shifts across all 11/12 cogs",
       "If indexing won't hold, pull cable from pinch bolt and inspect housing ferrules and cable end for fraying or compression damage"
     ],
-    requiredTools: ["CC-2", "THH-4", "SC-5"],
+    requiredTools: ["CC-2", "THH-4", "CN-10"],
     timeEstimate: "10-15 min"
   },
   {
@@ -37,7 +37,7 @@ export const scenarios = [
       "Inspect cable housing and ferrules at all stops - missing ferrule = soft shift feel that won't fully travel",
       "Add cable tension via barrel adjuster or pinch bolt; confirm full travel to outer chainring and trim position if applicable"
     ],
-    requiredTools: ["THH-4", "THH-5", "SC-5"],
+    requiredTools: ["THH-4", "THH-5", "CN-10"],
     timeEstimate: "10-15 min"
   },
   {
@@ -79,7 +79,7 @@ export const scenarios = [
       "Inspect brake pad thickness - most pads have a wear groove; if groove is gone, replace pads",
       "Confirm lever reach adjustment (Shimano levers have reach adjust screw) is not set too far out"
     ],
-    requiredTools: ["THH-5", "SC-5", "BKM-1.2", "7MM-WRENCH", "8MM-WRENCH"],
+    requiredTools: ["THH-5", "CN-10", "BKM-1.2", "7MM-WRENCH", "8MM-WRENCH"],
     timeEstimate: "10 min"
   },
   {
@@ -320,10 +320,10 @@ export const scenarios = [
     diagnosticSequence: [
       "Inspect thru-axle threads on axle and frame - cross-threading shows silver metal transfer or visible thread damage",
       "Start thru-axle by hand with zero pressure - rotate counter-clockwise first until you feel it drop into thread engagement, then thread forward",
-      "Bent dropout: use DAG-2.2 (dropout alignment gauge) to assess; bent aluminum can be corrected; bent carbon = frame manufacturer warranty conversation",
+      "Bent dropout: use FAI-2 frame alignment indicator to assess the frame; bent carbon = frame manufacturer warranty conversation",
       "Torque thru-axle to spec (12-15 Nm typical; check frame manufacturer spec)"
     ],
-    requiredTools: ["DAG-2.2", "TW-6.2"],
+    requiredTools: ["FAI-2", "TW-6.2"],
     timeEstimate: "5-10 min",
     edgeCaseNote: "Cross-threading a thru-axle on a carbon frame is a frame-damage scenario - flag any thread resistance immediately."
   },

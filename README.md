@@ -4,6 +4,8 @@ The Bench is a browser-based training simulator for beginner bike mechanics. A l
 
 The application currently includes 20 repair scenarios. Eleven beginner scenarios are playable, while nine intermediate scenarios are stored for a future difficulty level.
 
+The `codex/visual-training` branch is the Version 2 learning experience. It adds generated diagnostic fault plates and real Park Tool product photography so learners practice visual recognition alongside mechanical vocabulary. The original text-first version remains preserved on `main` and at the `v1.0-text-training` tag.
+
 ## What You Practice
 
 Each repair follows four stages:
@@ -88,6 +90,14 @@ createRoot(document.getElementById("root")).render(
 ```
 
 `App.jsx` then imports the scenarios, tools, grading function, diagnosis options, and CSS needed to create the full interface.
+
+## Visual Training Assets
+
+The diagnosis images in `public/assets/diagnoses/` are purpose-made educational illustrations. Each wide image contains three equal panels corresponding to the three root causes in that scenario. `App.jsx` crops the correct panel into each diagnosis card.
+
+Tool image metadata lives in `src/data/visualAssets.js`. Product photographs are loaded from their official Park Tool product pages and remain linked to the exact source page. Shop-standard items use a clearly identified Park Tool reference product where an exact model is not part of the curriculum.
+
+The visual tool drawer intentionally includes only photograph-backed tools used by the beginner curriculum. The larger tool catalog remains stored in `src/data/tools.js` for future lessons.
 
 ## React Concepts Used
 

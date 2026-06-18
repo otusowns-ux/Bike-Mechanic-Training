@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Bike, Check, ChevronRight, ClipboardList, Lock, RotateCcw, Wrench } from "lucide-react";
 import { beginnerScenarios, intermediateScenarios } from "./data/scenarios";
 import { toolCategories, tools } from "./data/tools";
+import { diagnosisImageByScenario, toolVisuals, visualToolIds } from "./data/visualAssets";
 import { gradeAttempt } from "./logic/grading";
 import { getDiagnosisOptions } from "./logic/options";
 
@@ -60,18 +61,34 @@ function DiagnosisStage({ scenario, selectedDiagnosis, setSelectedDiagnosis, onB
         <span className="ticket-label">Root cause</span>
         <h2>Translate the complaint before touching the bike.</h2>
       </div>
-      <div className="choice-list">
-        {options.map((option) => (
-          <button
-            className={selectedDiagnosis === option ? "choice selected" : "choice"}
-            type="button"
-            key={option}
-            onClick={() => setSelectedDiagnosis(option)}
-          >
-            <span className="choice-dot">{selectedDiagnosis === option && <Check size={14} />}</span>
-            {option}
-          </button>
-        ))}
+      <div className="choice-list visual-choices">
+        {options.map((option) => {
+          const visualIndex = scenario.rootCauses.indexOf(option);
+          const backgroundPosition = visualIndex === 0 ? "left center" : visualIndex === 1 ? "center center" : "right center";
+
+          return (
+            <button
+              className={selectedDiagnosis === option ? "choice visual-choice selected" : "choice visual-choice"}
+              type="button"
+              key={option}
+              onClick={() => setSelectedDiagnosis(option)}
+              aria-pressed={selectedDiagnosis === option}
+            >
+              <span
+                className="diagnosis-visual"
+                aria-hidden="true"
+                style={{
+                  backgroundImage: `url(${diagnosisImageByScenario[scenario.id]})`,
+                  backgroundPosition
+                }}
+              />
+              <span className="choice-copy">
+                <span className="choice-dot">{selectedDiagnosis === option && <Check size={14} />}</span>
+                <span>{option}</span>
+              </span>
+            </button>
+          );
+        })}
       </div>
       <div className="button-row">
         <button className="secondary-btn" type="button" onClick={onBack}>Back</button>
@@ -83,9 +100,11 @@ function DiagnosisStage({ scenario, selectedDiagnosis, setSelectedDiagnosis, onB
   );
 }
 
-function ToolStage({ selectedToolIds, setSelectedToolIds, onBack, onGrade }) {
+function ToolStage({ scenario, selectedToolIds, setSelectedToolIds, onBack, onGrade }) {
   const [category, setCategory] = useState("All");
-  const visibleTools = category === "All" ? tools : tools.filter((tool) => tool.category === category);
+  const visualTools = tools.filter((tool) => visualToolIds.has(tool.model));
+  const visibleTools = category === "All" ? visualTools : visualTools.filter((tool) => tool.category === category);
+  const visibleCategories = toolCategories.filter((item) => visualTools.some((tool) => tool.category === item));
 
   function toggleTool(toolId) {
     setSelectedToolIds((current) =>
@@ -97,10 +116,11 @@ function ToolStage({ selectedToolIds, setSelectedToolIds, onBack, onGrade }) {
     <section className="work-panel tool-panel">
       <div className="panel-heading">
         <span className="ticket-label">Tool drawer</span>
-        <h2>Pick only what this repair actually needs.</h2>
+        <h2>Recognize the tool, then pick only what this repair needs.</h2>
+        <p className="panel-note">{scenario.requiredTools.length} required tools are mixed into the visual drawer.</p>
       </div>
       <div className="category-tabs" aria-label="Tool categories">
-        {["All", ...toolCategories].map((item) => (
+        {["All", ...visibleCategories].map((item) => (
           <button className={category === item ? "tab active" : "tab"} type="button" key={item} onClick={() => setCategory(item)}>
             {item}
           </button>
@@ -109,6 +129,7 @@ function ToolStage({ selectedToolIds, setSelectedToolIds, onBack, onGrade }) {
       <div className="tool-grid">
         {visibleTools.map((tool) => {
           const selected = selectedToolIds.includes(tool.model);
+          const visual = toolVisuals[tool.model];
           return (
             <button
               className={selected ? "tool-tile selected" : "tool-tile"}
@@ -116,10 +137,20 @@ function ToolStage({ selectedToolIds, setSelectedToolIds, onBack, onGrade }) {
               key={tool.model}
               onClick={() => toggleTool(tool.model)}
               title={tool.jobDescription}
+              aria-pressed={selected}
+              data-tool-id={tool.model}
             >
-              <span className="tool-model">{tool.model}</span>
-              <strong>{tool.name}</strong>
-              <small>{tool.category}</small>
+              <span className="tool-photo-shell">
+                <span className="photo-fallback">{tool.model}</span>
+                <img className="tool-photo" src={visual.imageUrl} alt={`${tool.name}, ${tool.model}`} loading="lazy" />
+                <span className="tool-check">{selected && <Check size={16} />}</span>
+              </span>
+              <span className="tool-card-copy">
+                <span className="tool-model">{tool.model}</span>
+                <strong>{tool.name}</strong>
+                <small>{tool.category}</small>
+                <small className="photo-credit">{visual.sourceNote}</small>
+              </span>
             </button>
           );
         })}
@@ -144,7 +175,10 @@ function ToolList({ title, items, tone }) {
         <ul>
           {items.map((tool) => (
             <li key={tool.model}>
-              <strong>{tool.model}</strong> {tool.name}
+              {toolVisuals[tool.model] && (
+                <img src={toolVisuals[tool.model].imageUrl} alt="" loading="lazy" />
+              )}
+              <span><strong>{tool.model}</strong> {tool.name}</span>
             </li>
           ))}
         </ul>
@@ -287,6 +321,7 @@ export default function App() {
           )}
           {stage === "TOOLS" && (
             <ToolStage
+              scenario={scenario}
               selectedToolIds={selectedToolIds}
               setSelectedToolIds={setSelectedToolIds}
               onBack={() => setStage("DIAGNOSE")}

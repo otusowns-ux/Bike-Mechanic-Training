@@ -1,5 +1,3 @@
-import { scenarios } from "../data/scenarios";
-
 function hashString(value) {
   return value.split("").reduce((hash, char) => {
     return (hash * 31 + char.charCodeAt(0)) >>> 0;
@@ -19,18 +17,6 @@ export function deterministicShuffle(items, seed) {
   return list;
 }
 
-export function getDiagnosisOptions(scenario, optionCount = 4) {
-  const correct = scenario.rootCauses[0];
-  const distractors = scenarios
-    .filter((candidate) => candidate.id !== scenario.id)
-    .flatMap((candidate) => candidate.rootCauses)
-    .filter((cause) => cause !== correct);
-
-  const uniqueDistractors = [...new Set(distractors)];
-  const selectedDistractors = deterministicShuffle(uniqueDistractors, `${scenario.id}-distractors`).slice(
-    0,
-    optionCount - 1
-  );
-
-  return deterministicShuffle([correct, ...selectedDistractors], `${scenario.id}-options`);
+export function getDiagnosisOptions(scenario) {
+  return deterministicShuffle(scenario.rootCauses, `${scenario.id}-options`);
 }

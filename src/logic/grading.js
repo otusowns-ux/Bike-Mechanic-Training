@@ -1,4 +1,4 @@
-import { toolsById } from "../data/tools";
+import { toolsById } from "../data/tools.js";
 
 function toolDetails(toolIds) {
   return toolIds.map((id) => toolsById[id] ?? { model: id, name: id, category: "Unknown", jobDescription: "" });

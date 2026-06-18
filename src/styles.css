@@ -15,8 +15,8 @@ body {
   min-width: 320px;
   min-height: 100vh;
   background:
-    linear-gradient(135deg, rgba(210, 166, 83, 0.12), transparent 35%),
-    radial-gradient(circle at 70% 10%, rgba(73, 106, 104, 0.28), transparent 28%),
+    linear-gradient(135deg, rgba(210, 166, 83, 0.1), transparent 35%),
+    linear-gradient(180deg, rgba(73, 106, 104, 0.12), transparent 42%),
     #171614;
 }
 
@@ -292,6 +292,10 @@ h1 {
   gap: 12px;
 }
 
+.visual-choices {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .choice {
   display: grid;
   grid-template-columns: 28px minmax(0, 1fr);
@@ -320,6 +324,31 @@ h1 {
   height: 24px;
   border: 1px solid rgba(246, 240, 223, 0.22);
   border-radius: 50%;
+}
+
+.visual-choice {
+  display: block;
+  min-height: 340px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.diagnosis-visual {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-bottom: 1px solid rgba(246, 240, 223, 0.13);
+  background-repeat: no-repeat;
+  background-size: 300% 100%;
+}
+
+.choice-copy {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  padding: 14px;
+  line-height: 1.32;
 }
 
 .button-row {
@@ -379,7 +408,7 @@ h1 {
 
 .tool-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
   gap: 10px;
   max-height: 475px;
   overflow: auto;
@@ -387,17 +416,79 @@ h1 {
 }
 
 .tool-tile {
-  display: grid;
-  align-content: start;
-  gap: 8px;
-  min-height: 138px;
-  padding: 13px;
+  display: block;
+  min-height: 292px;
+  padding: 0;
+  overflow: hidden;
   border: 1px solid rgba(246, 240, 223, 0.13);
   border-radius: 8px;
   color: #f6f0df;
   background: #24221e;
   text-align: left;
   cursor: pointer;
+}
+
+.tool-photo-shell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(246, 240, 223, 0.13);
+  background: #f4f3ef;
+}
+
+.tool-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 8px;
+  background: #f4f3ef;
+}
+
+.photo-fallback {
+  color: #514d45;
+  font-weight: 900;
+}
+
+.tool-check {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(23, 22, 20, 0.22);
+  border-radius: 50%;
+  color: #171614;
+  background: rgba(246, 240, 223, 0.9);
+}
+
+.tool-tile.selected .tool-check {
+  border-color: #e2b766;
+  background: #e2b766;
+}
+
+.tool-card-copy {
+  display: grid;
+  gap: 7px;
+  padding: 12px;
+}
+
+.panel-note {
+  margin: -8px 0 18px;
+  color: rgba(246, 240, 223, 0.62);
+}
+
+.photo-credit {
+  padding-top: 4px;
+  border-top: 1px solid rgba(246, 240, 223, 0.1);
+  font-size: 0.68rem;
 }
 
 .tool-tile strong {
@@ -506,6 +597,21 @@ h1 {
   color: rgba(246, 240, 223, 0.82);
 }
 
+.result-list li {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+
+.result-list li img {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  object-fit: contain;
+  background: #f4f3ef;
+}
+
 .result-list p {
   color: rgba(246, 240, 223, 0.58);
 }
@@ -529,8 +635,13 @@ h1 {
   }
 
   .bench-layout,
-  .result-grid {
+  .result-grid,
+  .visual-choices {
     grid-template-columns: 1fr;
+  }
+
+  .visual-choice {
+    min-height: 0;
   }
 
   .work-panel {
